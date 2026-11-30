@@ -1,0 +1,2 @@
+# Preserve the exact control file shipped in the consumer-pinned ZIP.
+distribution-files.json -text whitespace=cr-at-eol

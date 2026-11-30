@@ -1,0 +1,1 @@
+{"algorithm":"ols-one-feature/v1","budget":{"fitsPerVariant":1,"variants":2},"featureSelection":"predeclared","schema":"timeleak.pipeline-config/v1","seed":0,"temporalConvention":"fixture-ingest-revision-not-publication","testCount":4,"trainCount":8,"tuning":"none","validationCount":4}

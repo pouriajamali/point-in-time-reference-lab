@@ -1,0 +1,69 @@
+{
+  "schema": "timeleak.upstream-audit/v1",
+  "auditedOn": "2026-11-23",
+  "repositories": [
+    {
+      "repository": "pouriajamali/data-admission-gate",
+      "commit": "f22412f75b6562b8054fe972c8a4e98f1864a299",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlob": "e67e64a5ab7fcec5def82845d73fc7f96f82c9ba",
+          "url": "https://github.com/pouriajamali/data-admission-gate/blob/f22412f75b6562b8054fe972c8a4e98f1864a299/LICENSE",
+          "reading": "full file",
+          "bytes": 1070
+        },
+        {
+          "path": "docs/CONTRACT.md",
+          "gitBlob": "d313c92bc6a66d894220e3c844968b6b5fee7da4",
+          "url": "https://github.com/pouriajamali/data-admission-gate/blob/f22412f75b6562b8054fe972c8a4e98f1864a299/docs/CONTRACT.md",
+          "reading": "full file",
+          "bytes": 9172
+        },
+        {
+          "path": "src/Admission/Contract.cs",
+          "gitBlob": "4768604da09c4530f6ec09fb3735eff54f98f395",
+          "url": "https://github.com/pouriajamali/data-admission-gate/blob/f22412f75b6562b8054fe972c8a4e98f1864a299/src/Admission/Contract.cs",
+          "reading": "full file",
+          "bytes": 6997
+        },
+        {
+          "path": "src/Admission/Assessment.cs",
+          "gitBlob": "70e61c0e4e32335fbde8678de48394f14d71e17d",
+          "url": "https://github.com/pouriajamali/data-admission-gate/blob/f22412f75b6562b8054fe972c8a4e98f1864a299/src/Admission/Assessment.cs",
+          "reading": "full file",
+          "bytes": 13404
+        }
+      ],
+      "nativeExecution": "NOT_RUN"
+    },
+    {
+      "repository": "pouriajamali/market-data-integrity-lab",
+      "commit": "94a3e6f5c58e1229245c589128c8dbd24f626633",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlob": "e67e64a5ab7fcec5def82845d73fc7f96f82c9ba",
+          "url": "https://github.com/pouriajamali/market-data-integrity-lab/blob/94a3e6f5c58e1229245c589128c8dbd24f626633/LICENSE",
+          "reading": "full file",
+          "bytes": 1070
+        },
+        {
+          "path": "docs/CONTRACT.md",
+          "gitBlob": "a42c67a0a56f8dda66edbb54e26dd9d1b089f575",
+          "url": "https://github.com/pouriajamali/market-data-integrity-lab/blob/94a3e6f5c58e1229245c589128c8dbd24f626633/docs/CONTRACT.md",
+          "reading": "full file",
+          "bytes": 4980
+        }
+      ],
+      "nativeExecution": "NOT_RUN"
+    }
+  ],
+  "scope": "Public contract/source inspection for a thin adapter only. No vendored parser/core or actual native build/integration. CSV Admission and Integrity A1 are distinct surfaces.",
+  "adapterContractVersions": {
+    "admission": "data-admission-policy-v1 / owner-decision-v1 / admission-ohlc-csv-v1",
+    "integrity": "A1 formatVersion1"
+  }
+}
