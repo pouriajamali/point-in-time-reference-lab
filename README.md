@@ -6,9 +6,47 @@ Receipt `observedAt` is metadata; it is never silently treated as external publi
 
 Synthetic, literal-loopback-only lab. No real feed, vendor data, historical price reconstruction, orders, account connection, prediction or production service.
 
-**Download:** [Windows/Linux v0.1.0-preview.4](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/v0.1.0-preview.4) · **Exact released source:** [`625b133`](https://github.com/pouriajamali/point-in-time-reference-lab/tree/625b1335aaf76a28fc1e7416c0187d356eaa60d8) · [Verify provenance](PROVENANCE.md)
+**Author and maintainer:** Pouria Jamali · [MIT license](LICENSE)
 
-## Try the existing history fixture
+## Quick start: TimeLeak 1.1.0 offline
+
+[Download the TimeLeak 1.1.0 ZIP](https://raw.githubusercontent.com/pouriajamali/point-in-time-reference-lab/73b220e28b0c71be9b2ff5bd84ebca6103b1295e/releases/timeleak-1.1.0/timeleak-delivery-1.1.0.zip) · [Source and reproduction guide at the same commit](https://github.com/pouriajamali/point-in-time-reference-lab/tree/73b220e28b0c71be9b2ff5bd84ebca6103b1295e/docs/timeleak)
+
+Use CPython **3.13** and save the ZIP as `timeleak-delivery-1.1.0.zip` in a fresh
+folder. Run these commands from that folder. The optional browser view opens
+locally. After the download, the example uses only the Python standard library.
+
+```sh
+python -I -c "import hashlib, pathlib, sys; sys.exit(0 if hashlib.sha256(pathlib.Path('timeleak-delivery-1.1.0.zip').read_bytes()).hexdigest() == '39e7f1ca59e6eb9fa722ae9bf2505615faee7310aaa62824a982ba4426a77076' else 'TimeLeak ZIP SHA-256 mismatch')"
+python -I -m zipfile -e timeleak-delivery-1.1.0.zip .
+cd timeleak-delivery-1.1.0/examples/timeleak
+python -I -S -B timeleak.py demo --out quickstart
+python -I -c "import json; from pathlib import Path; rows=json.loads(Path('quickstart/oracle-report.json').read_text(encoding='utf-8'))['points']; print(*((r['caseId'], r['actual']['tickSizeMicros']) for r in rows if r['caseId'] in ('old-cutoff', 'late-correction')), sep='\n')"
+```
+
+Expected output for the same effective instant, `2024-01-15T00:00:00Z`:
+
+```text
+('old-cutoff', 10000)
+('late-correction', 5000)
+```
+
+At knowledge revision **1**, the earlier backtest sees the original tick size
+of **10,000 micros**. The correction first becomes visible at revision **2**,
+when the same effective instant returns **5,000 micros**. Keeping the earlier
+cutoff therefore excludes the late correction from the earlier backtest.
+Open `quickstart/index.html` or inspect `quickstart/oracle-report.json` for
+the literal expectations and computed results.
+
+This example runs the independent Python fixture oracle over synthetic data.
+The report marks native execution as `NOT_RUN`. For the C# API/CLI and real
+PostgreSQL fixture, follow the [native preview instructions](#run-the-preview).
+
+## Earlier native release: v0.1.0-preview.4
+
+[Windows/Linux downloads](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/v0.1.0-preview.4) · [Exact released source `625b133`](https://github.com/pouriajamali/point-in-time-reference-lab/tree/625b1335aaf76a28fc1e7416c0187d356eaa60d8) · [Verify provenance](PROVENANCE.md)
+
+### Try the native history fixture
 
 A valid JSON page can still omit committed corrections. With `headRevision=17`
 and `afterRevision=16`, an empty tail must be rejected; the tail containing
