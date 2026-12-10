@@ -1,12 +1,19 @@
 # Point-in-Time Instrument Reference Lab
 
-A late instrument correction must update later queries without changing what an earlier as-known query could know. This C#/.NET API and CLI keeps two questions explicit: **when is the value effective?** and **through which committed knowledge revision may the query know corrections?**
+Replay a synthetic instrument as it was known at a specific revision. This C#/.NET
+API and CLI use PostgreSQL to keep two questions separate: **when does a value
+apply?** and **which corrections could the query know?** A late correction can
+change a newer answer while the earlier decision keeps its original input.
 
-Receipt `observedAt` is metadata; it is never silently treated as external publication time or actual database commit time.
+[Run TimeLeak 1.1.0 offline](#quick-start-timeleak-110-offline) · [Run the native PostgreSQL fixture](#run-the-preview) · [Report a bug or contribute](#feedback-and-contributions)
 
-Synthetic, literal-loopback-only lab. No real feed, vendor data, historical price reconstruction, orders, account connection, prediction or production service.
+![TimeLeak synthetic fixture at January 15, 2024 UTC. Cutoff 1 returns the original tick size of 10,000 micros. Cutoff 2 includes the late correction and returns 5,000 micros.](docs/images/timeleak-knowledge-cutoff.png)
 
-**Author and maintainer:** Pouria Jamali · [MIT license](LICENSE)
+The offline demo uses synthetic data. The native lab runs on literal loopback.
+`observedAt` records receipt metadata. It does not establish external publication
+or database commit time.
+
+**Author and maintainer:** Pouria Jamali · [MIT license for code](LICENSE) · [CC0-1.0 TimeLeak fixture declaration](https://github.com/pouriajamali/point-in-time-reference-lab/blob/73b220e28b0c71be9b2ff5bd84ebca6103b1295e/examples/timeleak/FIXTURES-LICENSE.txt)
 
 ## Quick start: TimeLeak 1.1.0 offline
 
@@ -39,6 +46,7 @@ Open `quickstart/index.html` or inspect `quickstart/oracle-report.json` for
 the literal expectations and computed results.
 
 This example runs the independent Python fixture oracle over synthetic data.
+`PASS` exits with code `0` after the literal point and history expectations match.
 The report marks native execution as `NOT_RUN`. For the C# API/CLI and real
 PostgreSQL fixture, follow the [native preview instructions](#run-the-preview).
 
@@ -83,7 +91,7 @@ for the API/PostgreSQL correction and independent SQL/history oracles.
 
 ## Maintenance and evidence
 
-The current preview is a .NET11/C#15 maintenance release with unchanged features,
+The native preview.4 is a .NET11/C#15 maintenance release with unchanged features,
 schema, temporal semantics and performance claims. [The maintenance record](docs/MAINTENANCE-HISTORY.md)
 keeps the exact runtime/dependency pins, Windows support limitation, Linux/WSL
 scope, local acceptance counts, historical CI attribution and immutable archive
@@ -180,3 +188,16 @@ Historical .NET10 private preparation from the sealed local package source added
 See [temporal contract](docs/CONTRACT.md), [decisions](docs/ADR.md), [runbook](docs/RUNBOOK.md), [notices](NOTICE.md) and [provenance](PROVENANCE.md). Native local execution, local cross-builds, public CI and actual public downloads are separate evidence. Original code is MIT; private/shared assets and career materials remain outside scope.
 
 [CI resource policy](docs/CI-POLICY.md): documentation-only changes get real lightweight document/pipeline checks; source, tag and manual runs retain native validation. Release runtime/source assets stay pinned to their exact tag; a later documentation commit does not change or relabel them.
+
+## Feedback and contributions
+
+Use [GitHub Issues](https://github.com/pouriajamali/point-in-time-reference-lab/issues)
+for usage questions and non-security bugs. Include the release or commit, OS,
+command, and expected and actual results with a minimal synthetic fixture.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Keep credentials
+and private fixture connection logs out of public reports.
+
+### Security reports
+
+This repository has no configured private vulnerability-reporting channel.
+Please keep security details out of public issues.
