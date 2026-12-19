@@ -1,0 +1,7 @@
+[
+  ["before", "REJECT", "OFF_TICK", "ser-9834-prior"],
+  ["after", "ACCEPT", "ON_TICK", "ser-9834"],
+  ["mismatch", "HOLD", "RULE_VERSION_MISMATCH", "ser-9834"],
+  ["working", "REVIEW", "RULE_VERSION_MISMATCH", "ser-9834"],
+  ["later", "REJECT", "OFF_TICK", "simulated-late-correction"]
+]

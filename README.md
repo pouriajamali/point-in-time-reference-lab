@@ -1,5 +1,14 @@
 # Point-in-Time Instrument Reference Lab
 
+<!-- portfolio-case-T2 -->
+## Trade-date tick size
+
+Exchange trade date + stable revision → validator agreement → order decision.
+
+[Offline demo and local checks](examples/timeleak/tick-rule/README.md) · [Design decision](examples/timeleak/tick-rule/ADR.md) · [Case study](examples/timeleak/tick-rule/ARTICLE.md)
+
+Author and maintainer: [Pouria Jamali](https://github.com/pouriajamali).
+
 A late instrument correction must update later queries without changing what an earlier as-known query could know. This C#/.NET API and CLI keeps two questions explicit: **when is the value effective?** and **through which committed knowledge revision may the query know corrections?**
 
 Receipt `observedAt` is metadata; it is never silently treated as external publication time or actual database commit time.
