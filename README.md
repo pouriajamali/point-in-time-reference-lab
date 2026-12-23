@@ -1,5 +1,7 @@
 # Point-in-Time Instrument Reference Lab
 
+[TimeLeak trade-date tick rule · timeleak-v1.1.0-tick-rule.1](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/timeleak-v1.1.0-tick-rule.1) · Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Replay a synthetic instrument as it was known at a specific revision. This C#/.NET
 API and CLI use PostgreSQL to keep two questions separate: **when does a value
 apply?** and **which corrections could the query know?** A late correction can
@@ -187,7 +189,7 @@ Historical .NET10 private preparation from the sealed local package source added
 
 See [temporal contract](docs/CONTRACT.md), [decisions](docs/ADR.md), [runbook](docs/RUNBOOK.md), [notices](NOTICE.md) and [provenance](PROVENANCE.md). Native local execution, local cross-builds, public CI and actual public downloads are separate evidence. Original code is MIT; private/shared assets and career materials remain outside scope.
 
-[CI resource policy](docs/CI-POLICY.md): documentation-only changes get real lightweight document/pipeline checks; source, tag and manual runs retain native validation. Release runtime/source assets stay pinned to their exact tag; a later documentation commit does not change or relabel them.
+[CI resource policy](docs/CI-POLICY.md): the workflow definition separates documentation checks from native validation. GitHub Actions is disabled. Release runtime/source assets stay pinned to their exact tag; a later documentation commit does not change or relabel them.
 
 ## Feedback and contributions
 
@@ -199,5 +201,4 @@ and private fixture connection logs out of public reports.
 
 ### Security reports
 
-This repository has no configured private vulnerability-reporting channel.
-Please keep security details out of public issues.
+Use the [private reporting instructions](SECURITY.md) for security issues.
