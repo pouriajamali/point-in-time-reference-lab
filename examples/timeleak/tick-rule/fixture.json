@@ -1,0 +1,69 @@
+{
+  "product": "CBOT ZN calendar spread",
+  "unitsPerPoint": 256,
+  "rules": [
+    {
+      "revision": 1,
+      "id": "ser-9834-prior",
+      "start": "2026-01-01",
+      "end": "2026-11-02",
+      "tick": 2
+    },
+    {
+      "revision": 2,
+      "id": "ser-9834",
+      "start": "2026-11-02",
+      "end": "2027-01-01",
+      "tick": 1
+    },
+    {
+      "revision": 3,
+      "id": "simulated-late-correction",
+      "start": "2026-11-02",
+      "end": "2027-01-01",
+      "tick": 2
+    }
+  ],
+  "orders": [
+    {
+      "id": "before",
+      "tradeDate": "2026-10-30",
+      "cutoff": 2,
+      "validatorRule": "ser-9834-prior",
+      "price": 1,
+      "working": false
+    },
+    {
+      "id": "after",
+      "tradeDate": "2026-11-02",
+      "cutoff": 2,
+      "validatorRule": "ser-9834",
+      "price": 1,
+      "working": false
+    },
+    {
+      "id": "mismatch",
+      "tradeDate": "2026-11-02",
+      "cutoff": 2,
+      "validatorRule": "ser-9834-prior",
+      "price": 1,
+      "working": false
+    },
+    {
+      "id": "working",
+      "tradeDate": "2026-11-02",
+      "cutoff": 2,
+      "validatorRule": "ser-9834-prior",
+      "price": 1,
+      "working": true
+    },
+    {
+      "id": "later",
+      "tradeDate": "2026-11-02",
+      "cutoff": 3,
+      "validatorRule": "simulated-late-correction",
+      "price": 1,
+      "working": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "timeleak.tick-rule-comparison-input/v1",
+  "unitsPerPoint": 256,
+  "rules": [
+    {"id": "alpha-original", "revision": 1, "symbol": "SYN-ALPHA", "start": "2024-01-01", "end": "2024-02-01", "tick": 2, "sourceReceipt": "synthetic-receipt-001", "corrects": null},
+    {"id": "beta-original", "revision": 2, "symbol": "SYN-BETA", "start": "2024-01-01", "end": "2024-02-01", "tick": 4, "sourceReceipt": "synthetic-receipt-002", "corrects": null},
+    {"id": "alpha-correction", "revision": 3, "symbol": "SYN-ALPHA", "start": "2024-01-15", "end": "2024-01-20", "tick": 1, "sourceReceipt": "synthetic-receipt-003", "corrects": "alpha-original"}
+  ],
+  "queries": [
+    {"id": "on-end", "symbol": "SYN-ALPHA", "tradeDate": "2024-01-20"},
+    {"id": "on-start", "symbol": "SYN-ALPHA", "tradeDate": "2024-01-15"},
+    {"id": "last-covered-day", "symbol": "SYN-ALPHA", "tradeDate": "2024-01-19"},
+    {"id": "before-start", "symbol": "SYN-ALPHA", "tradeDate": "2024-01-14"},
+    {"id": "other-symbol", "symbol": "SYN-BETA", "tradeDate": "2024-01-15"},
+    {"id": "no-rule", "symbol": "SYN-GAMMA", "tradeDate": "2024-01-15"}
+  ]
+}

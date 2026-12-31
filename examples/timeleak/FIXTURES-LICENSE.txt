@@ -1,0 +1,10 @@
+The synthetic fixture data, literal expected values and synthetic scenario names
+in this example were independently authored for this kit. They contain no real
+market, employer, account, private ledger or third-party dataset observations.
+
+Those original synthetic fixture bytes and literal expectations are dedicated
+under CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+The accompanying original software remains under the repository's MIT license.
+This declaration is not evidence of rights in any future supplied real dataset.
+Any such dataset requires its own data-use declaration and applicable review.

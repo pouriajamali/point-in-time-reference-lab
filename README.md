@@ -1,13 +1,13 @@
 # Point-in-Time Instrument Reference Lab
 
-[TimeLeak trade-date tick rule · timeleak-v1.1.0-tick-rule.1](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/timeleak-v1.1.0-tick-rule.1) · Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[TimeLeak tick-rule cutoff comparison · timeleak-v1.1.0-tick-rule.2](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/timeleak-v1.1.0-tick-rule.2) · Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Replay a synthetic instrument as it was known at a specific revision. This C#/.NET
 API and CLI use PostgreSQL to keep two questions separate: **when does a value
 apply?** and **which corrections could the query know?** A late correction can
 change a newer answer while the earlier decision keeps its original input.
 
-[Run TimeLeak 1.1.0 offline](#quick-start-timeleak-110-offline) · [Run the native PostgreSQL fixture](#run-the-preview) · [Report a bug or contribute](#feedback-and-contributions)
+[Compare two tick-rule cutoffs](#quick-start-tick-rule-cutoff-comparison) · [Run TimeLeak 1.1.0 offline](#quick-start-timeleak-110-offline) · [Run the native PostgreSQL fixture](#run-the-preview) · [Report a bug or contribute](#feedback-and-contributions)
 
 ![TimeLeak synthetic fixture at January 15, 2024 UTC. Cutoff 1 returns the original tick size of 10,000 micros. Cutoff 2 includes the late correction and returns 5,000 micros.](docs/images/timeleak-knowledge-cutoff.png)
 
@@ -16,6 +16,24 @@ The offline demo uses synthetic data. The native lab runs on literal loopback.
 or database commit time.
 
 **Author and maintainer:** Pouria Jamali · [MIT license for code](LICENSE) · [CC0-1.0 TimeLeak fixture declaration](https://github.com/pouriajamali/point-in-time-reference-lab/blob/73b220e28b0c71be9b2ff5bd84ebca6103b1295e/examples/timeleak/FIXTURES-LICENSE.txt)
+
+## Quick start: tick-rule cutoff comparison
+
+From a clone or the extracted source ZIP, use CPython 3.13 and run
+
+```sh
+cd examples/timeleak/tick-rule
+python -B compare.py comparison-fixture.json --before 2 --after 3 > tick-rule-diff.json
+python -B -m unittest -v test_compare.py
+```
+
+Two of six symbol–trade-date queries change from a two-unit tick to a one-unit
+tick. The JSON identifies the selected rule and source receipt on each side.
+Four rows stay out of the change list, including the correction's exclusive end
+date. Replay at revision 2 using either the original or updated ledger and
+compare the snapshot fingerprints to check for look-ahead.
+
+[Input and output contract, replay and upgrade guide](examples/timeleak/tick-rule/README.md) · [Prior tick-rule release](https://github.com/pouriajamali/point-in-time-reference-lab/releases/tag/timeleak-v1.1.0-tick-rule.1)
 
 ## Quick start: TimeLeak 1.1.0 offline
 

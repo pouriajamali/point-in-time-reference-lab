@@ -1,0 +1,30 @@
+{
+  "queryCount": 6,
+  "unchangedCount": 4,
+  "changes": [
+    {
+      "id": "last-covered-day",
+      "symbol": "SYN-ALPHA",
+      "tradeDate": "2024-01-19",
+      "before": {"id": "alpha-original", "revision": 1, "symbol": "SYN-ALPHA", "start": "2024-01-01", "end": "2024-02-01", "tick": 2, "sourceReceipt": "synthetic-receipt-001", "corrects": null},
+      "after": {"id": "alpha-correction", "revision": 3, "symbol": "SYN-ALPHA", "start": "2024-01-15", "end": "2024-01-20", "tick": 1, "sourceReceipt": "synthetic-receipt-003", "corrects": "alpha-original"},
+      "tickChanged": true
+    },
+    {
+      "id": "on-start",
+      "symbol": "SYN-ALPHA",
+      "tradeDate": "2024-01-15",
+      "before": {"id": "alpha-original", "revision": 1, "symbol": "SYN-ALPHA", "start": "2024-01-01", "end": "2024-02-01", "tick": 2, "sourceReceipt": "synthetic-receipt-001", "corrects": null},
+      "after": {"id": "alpha-correction", "revision": 3, "symbol": "SYN-ALPHA", "start": "2024-01-15", "end": "2024-01-20", "tick": 1, "sourceReceipt": "synthetic-receipt-003", "corrects": "alpha-original"},
+      "tickChanged": true
+    }
+  ],
+  "snapshotRuleByQuery": {
+    "before-start": ["alpha-original", "alpha-original"],
+    "last-covered-day": ["alpha-original", "alpha-correction"],
+    "no-rule": [null, null],
+    "on-end": ["alpha-original", "alpha-original"],
+    "on-start": ["alpha-original", "alpha-correction"],
+    "other-symbol": ["beta-original", "beta-original"]
+  }
+}
